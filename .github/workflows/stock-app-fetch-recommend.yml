@@ -1,0 +1,27 @@
+name: stock-app fetch and recommend
+
+# GitHub内部のscheduleは個人リポジトリだと数時間〜半日単位で遅延することがあるため使わない。
+# 外部cronサービス(例: cron-job.org)からJST 7:00に
+#   POST https://api.github.com/repos/<owner>/<repo>/actions/workflows/stock-app-fetch-recommend.yml/dispatches
+#   body: {"ref": "main"}
+# を呼び出してもらう運用にする。
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  fetch-and-recommend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/fetch_and_recommend.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

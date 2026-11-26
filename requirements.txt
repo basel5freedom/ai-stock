@@ -1,0 +1,8 @@
+streamlit>=1.38
+supabase>=2.6
+yfinance>=0.2.40
+pandas>=2.2
+python-dotenv>=1.0
+requests>=2.32
+anthropic>=1.0
+pydantic>=2.0

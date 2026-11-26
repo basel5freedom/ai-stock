@@ -1,0 +1,25 @@
+name: stock-app update results
+
+# GitHub内部のscheduleは個人リポジトリだと数時間〜半日単位で遅延することがあるため使わない。
+# 外部cronサービス(例: cron-job.org)から大引け後のJST 15:35に
+#   POST https://api.github.com/repos/<owner>/<repo>/actions/workflows/stock-app-update-results.yml/dispatches
+#   body: {"ref": "main"}
+# を呼び出してもらう運用にする。
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  update-results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/update_results.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
