@@ -97,7 +97,7 @@ else:
                 rows.append({period_col: period, "市場": market, "勝率(%)": rate})
 
         result = pd.DataFrame(rows)
-        result["勝率(%)"] = result["勝率(%)"].round(1)
+        result["勝率(%)"] = pd.to_numeric(result["勝率(%)"], errors="coerce").round(1)
         # 見た目を期間でまとめるため、同じ期間の2行目以降は空欄にする(結合セル風の表示)
         result.loc[result[period_col].duplicated(), period_col] = ""
         return result
